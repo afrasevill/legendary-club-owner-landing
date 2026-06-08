@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legendary Club Owner | No Surrender Case</title>
+  <style>
+    :root{
+      --bg:#05090d;
+      --bg2:#08131a;
+      --text:#f7f8f4;
+      --muted:#9ca9b8;
+      --gold:#ff4fc7;
+      --mint:#22e6b6;
+      --teal:#00b894;
+      --purple:#a35cff;
+      --pink:#ff4fc7;
+      --blue:#58a6ff;
+      --panel:rgba(12,20,30,.76);
+      --line:rgba(255,255,255,.13);
+      --shadow:0 30px 80px rgba(0,0,0,.45);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(34,230,182,.10), transparent 30%),
+        radial-gradient(circle at 85% 35%, rgba(163,92,255,.12), transparent 28%),
+        var(--bg);
+      line-height:1.55;
+      overflow-x:hidden;
+    }
+    a{text-decoration:none;color:inherit}
+    button{font-family:inherit}
+
+    .nav{
+      position:fixed;top:0;left:0;right:0;z-index:50;
+      display:flex;justify-content:space-between;align-items:center;
+      padding:18px clamp(20px,5vw,72px);
+      background:linear-gradient(to bottom,rgba(4,8,12,.88),rgba(4,8,12,.45),transparent);
+      backdrop-filter:blur(10px);
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.08em}
+    .brand-mark{
+      width:36px;height:36px;border-radius:12px;border:1px solid rgba(34,230,182,.45);
+      display:grid;place-items:center;color:var(--mint);box-shadow:0 0 24px rgba(34,230,182,.22);
+      background:rgba(34,230,182,.08);
+    }
+    .nav-links{display:flex;gap:24px;color:#c5ced6;font-size:14px;font-weight:700}
+    .nav-links a:hover{color:var(--mint)}
+    .nav-cta{padding:11px 17px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--pink));color:white;font-weight:900;font-size:13px}
+
+    .hero{
+      position:relative;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      padding:120px clamp(20px,5vw,72px) 70px;
+      overflow:hidden;
+      isolation:isolate;
+    }
+    .hero::before{
+      content:"";
+      position:absolute;inset:0;
+      background:
+        linear-gradient(90deg,rgba(3,8,11,.86) 0%,rgba(3,8,11,.66) 34%,rgba(3,8,11,.12) 60%,rgba(3,8,11,.14) 100%),
+        linear-gradient(to top,rgba(5,9,13,.96) 0%,rgba(5,9,13,.22) 28%,transparent 68%);
+      z-index:-1;
+    }
+    .hero-bg{
+      position:absolute;inset:0;z-index:-2;
+      width:100%;height:100%;object-fit:cover;
+      filter:saturate(1.02) contrast(1.02);
+      object-position:center center;
+    }
+    .hero-content{
+      max-width:610px;position:relative;z-index:2;
+      padding:18px 0;
+    }
+    .kicker{
+      display:inline-flex;align-items:center;gap:9px;
+      padding:9px 13px;border-radius:999px;
+      background:rgba(34,230,182,.10);
+      border:1px solid rgba(34,230,182,.36);
+      color:var(--mint);
+      font-size:13px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;
+      box-shadow:0 0 30px rgba(34,230,182,.10);
+    }
+    h1{
+      margin:24px 0 18px;
+      font-size:clamp(54px,6.2vw,92px);
+      line-height:.86;
+      letter-spacing:-.07em;
+      max-width:620px;
+    }
+    .accent-mint{color:var(--mint);text-shadow:0 0 30px rgba(34,230,182,.32)}
+    .accent-gold{color:var(--gold)}
+    .accent-purple{color:var(--purple)}
+    .hero-copy{
+      max-width:560px;
+      font-size:clamp(17px,1.55vw,21px);
+      color:#e6edf2;
+      margin:0 0 34px;
+    }
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+    .btn{
+      border:0;cursor:pointer;
+      display:inline-flex;justify-content:center;align-items:center;gap:10px;
+      padding:15px 22px;border-radius:14px;
+      font-weight:950;letter-spacing:.01em;
+      transition:.2s ease;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{
+      background:linear-gradient(135deg,var(--purple),var(--pink));
+      color:white;
+      box-shadow:0 14px 40px rgba(163,92,255,.25);
+    }
+    .btn-mint{
+      background:linear-gradient(135deg,var(--mint),#79ffe0);
+      color:#03110e;
+      box-shadow:0 14px 40px rgba(34,230,182,.22);
+    }
+    .btn-ghost{
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.18);
+      color:var(--text);
+    }
+
+    .btn-primary, .btn-mint, .nav-cta{
+      text-transform:uppercase;
+      letter-spacing:.045em;
+    }
+    .trust-row{
+      position:absolute;
+      left:clamp(20px,5vw,72px);
+      right:clamp(20px,5vw,72px);
+      bottom:74px;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:12px;
+      z-index:3;
+    }
+    .pill{
+      display:flex;align-items:center;justify-content:center;gap:8px;
+      padding:12px 14px;border-radius:999px;
+      background:rgba(8,18,26,.62);
+      border:1px solid rgba(255,255,255,.14);
+      color:#d8e1e7;font-size:13px;font-weight:800;
+      backdrop-filter:blur(8px);
+      text-align:center;
+      white-space:nowrap;
+    }
+    .dot{width:7px;height:7px;border-radius:999px;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+    .scroll-hint{
+      position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+      color:#b8c4ce;font-size:12px;letter-spacing:.15em;text-transform:uppercase;opacity:.75;
+    }
+
+    section{padding:95px clamp(20px,5vw,72px)}
+    .section-dark{background:linear-gradient(180deg,rgba(8,18,26,.58),rgba(5,9,13,.8))}
+    .section-head{max-width:850px;margin:0 auto 42px;text-align:center}
+    .section-label{color:var(--pink);font-size:12px;text-transform:uppercase;letter-spacing:.22em;font-weight:900;margin-bottom:12px}
+    h2{
+      margin:0 0 14px;
+      font-size:clamp(34px,5vw,70px);
+      line-height:.95;
+      letter-spacing:-.045em;
+    }
+    .section-head p{font-size:18px;color:var(--muted);margin:0 auto;max-width:720px}
+
+    .steps{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1180px;margin:0 auto;
+    }
+    .step-card{
+      position:relative;overflow:hidden;
+      padding:26px;border-radius:24px;
+      min-height:230px;
+      background:linear-gradient(180deg,rgba(18,32,48,.88),rgba(9,17,26,.88));
+      border:1px solid rgba(255,255,255,.13);
+      box-shadow:var(--shadow);
+    }
+    .step-card::after{
+      content:attr(data-num);
+      position:absolute;right:16px;top:2px;
+      font-size:78px;font-weight:1000;letter-spacing:-.08em;
+      color:rgba(255,255,255,.035);
+    }
+    .step-icon{font-size:28px;margin-bottom:24px}
+    .step-card h3{margin:0 0 12px;color:var(--mint);font-size:20px}
+    .step-card p{margin:0;color:var(--muted)}
+
+    .feature-grid{
+      max-width:1160px;margin:0 auto;
+      display:grid;grid-template-columns:repeat(2,1fr);gap:20px;
+    }
+    .feature{
+      padding:28px;border-radius:26px;
+      background:rgba(12,22,34,.7);
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .feature-tag{
+      display:inline-flex;gap:8px;align-items:center;
+      padding:7px 10px;border-radius:9px;
+      background:rgba(163,92,255,.13);border:1px solid rgba(163,92,255,.35);
+      color:#d8c6ff;font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;
+      margin-bottom:16px;
+    }
+    .feature h3{margin:0 0 10px;font-size:24px}
+    .feature p{margin:0;color:var(--muted)}
+
+    .stats{
+      display:grid;grid-template-columns:repeat(4,1fr);
+      border-top:1px solid var(--line);
+      border-bottom:1px solid var(--line);
+      background:linear-gradient(90deg,rgba(12,22,34,.8),rgba(14,26,40,.6));
+    }
+    .stat{text-align:center;padding:34px 18px}
+    .stat strong{display:block;color:var(--pink);font-size:44px;line-height:1;font-weight:1000}
+    .stat span{display:block;margin-top:10px;color:#93a2b1;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+
+    .quiz-wrap{
+      max-width:980px;margin:0 auto;
+      background:
+        radial-gradient(circle at 8% 0%, rgba(163,92,255,.17), transparent 34%),
+        radial-gradient(circle at 90% 18%, rgba(34,230,182,.15), transparent 28%),
+        linear-gradient(180deg,rgba(17,31,48,.88),rgba(8,15,24,.92));
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:30px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .quiz-top{height:5px;background:linear-gradient(90deg,var(--purple),var(--pink),var(--mint))}
+    .quiz-inner{padding:34px}
+    .progress{
+      width:100%;height:5px;background:rgba(255,255,255,.09);border-radius:999px;margin-bottom:30px;overflow:hidden;
+    }
+    .progress-bar{height:100%;width:25%;background:linear-gradient(90deg,var(--purple),var(--mint));transition:.25s ease}
+    .q-meta{color:#8797a8;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:900;margin-bottom:14px}
+    .question{font-size:clamp(25px,3vw,38px);line-height:1.08;font-weight:1000;margin-bottom:24px}
+    .answers{display:grid;gap:12px}
+    .answer{
+      width:100%;text-align:left;
+      display:flex;gap:14px;align-items:center;
+      padding:16px 18px;border-radius:14px;
+      color:#eef4f5;background:rgba(255,255,255,.055);
+      border:1px solid rgba(255,255,255,.12);
+      cursor:pointer;font-size:15px;
+      transition:.2s ease;
+    }
+    .answer:hover{
+      border-color:rgba(34,230,182,.65);
+      background:rgba(34,230,182,.10);
+      transform:translateX(4px);
+    }
+    .letter{
+      min-width:28px;height:28px;border-radius:8px;
+      display:grid;place-items:center;
+      background:rgba(255,255,255,.08);color:#aeb9c6;
+      font-size:12px;font-weight:900;
+    }
+    .result{display:none;grid-template-columns:.95fr 1.05fr;gap:26px;align-items:center}
+    .result.active{display:grid}
+    .result-img{
+      width:100%;aspect-ratio:1/1;border-radius:24px;object-fit:cover;
+      border:1px solid rgba(255,255,255,.14);
+      background:
+        radial-gradient(circle at 50% 35%,rgba(247,189,44,.25),transparent 34%),
+        linear-gradient(135deg,rgba(34,230,182,.22),rgba(163,92,255,.22)),
+        #101b29;
+    }
+    .result h3{font-size:clamp(34px,5vw,58px);line-height:.95;margin:0 0 14px}
+    .result p{color:var(--muted);font-size:18px}
+
+    .leaderboard{
+      max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;
+    }
+    .table-card{
+      background:rgba(14,24,36,.82);border:1px solid rgba(255,255,255,.12);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);
+    }
+    .table-head{display:flex;justify-content:space-between;padding:18px 22px;color:#8797a8;font-size:12px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+    .row{display:grid;grid-template-columns:40px 1fr 90px 80px;gap:10px;padding:16px 22px;border-bottom:1px solid rgba(255,255,255,.08);align-items:center}
+    .row:last-child{border-bottom:0}
+    .rank{color:var(--pink);font-weight:950}
+    .points{color:#aab7c3;text-align:right}
+    .gain{color:var(--mint);font-weight:900;text-align:right}
+    .you{background:rgba(255,79,199,.08);border-left:3px solid var(--pink)}
+
+    .cta{
+      text-align:center;
+      padding:110px clamp(20px,5vw,72px);
+      background:
+        radial-gradient(circle at center,rgba(163,92,255,.14),transparent 36%),
+        linear-gradient(180deg,rgba(5,9,13,.8),rgba(5,9,13,1));
+    }
+    .cta h2{max-width:850px;margin:0 auto 20px}
+    .cta p{max-width:650px;margin:0 auto 28px;color:var(--muted);font-size:18px}
+
+    footer{
+      padding:28px clamp(20px,5vw,72px);
+      display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+      color:#7e8b99;border-top:1px solid var(--line);font-size:13px;
+    }
+
+    @media(max-width:920px){
+      .nav-links{display:none}
+      .hero{align-items:flex-end;min-height:92vh}
+      .hero::before{
+        background:
+          linear-gradient(90deg,rgba(3,8,11,.78),rgba(3,8,11,.34)),
+          linear-gradient(to top,rgba(5,9,13,.95) 0%,rgba(5,9,13,.36) 42%,transparent 75%);
+      }
+      .steps,.stats{grid-template-columns:repeat(2,1fr)}
+      .trust-row{grid-template-columns:repeat(2,1fr);bottom:62px}
+      .feature-grid,.leaderboard,.result{grid-template-columns:1fr}
+    }
+    @media(max-width:560px){
+      .nav{padding:14px 18px}
+      .nav-cta{display:none}
+      .hero{padding:105px 20px 52px;min-height:92vh}
+      h1{font-size:58px}
+      .hero-copy{font-size:17px}
+      .hero-actions .btn{width:100%}
+      section{padding:70px 20px}
+      .steps,.stats,.trust-row{grid-template-columns:1fr}
+      .trust-row{position:relative;left:auto;right:auto;bottom:auto;margin-top:22px}
+      .scroll-hint{display:none}
+      .quiz-inner{padding:22px}
+      .row{grid-template-columns:32px 1fr;gap:8px}
+      .points,.gain{display:none}
+    }
+  
+    /* Mobile hero polish */
+    @media(max-width:560px){
+      .hero{
+        min-height:100svh;
+        padding:92px 20px 34px;
+        align-items:flex-start;
+      }
+      .hero-bg{
+        object-position:62% center;
+        transform:scale(1.02);
+      }
+      .hero::before{
+        background:
+          linear-gradient(180deg,rgba(3,8,11,.72) 0%,rgba(3,8,11,.54) 36%,rgba(3,8,11,.82) 72%,rgba(5,9,13,1) 100%),
+          linear-gradient(90deg,rgba(3,8,11,.75) 0%,rgba(3,8,11,.38) 52%,rgba(3,8,11,.25) 100%);
+      }
+      .hero-content{
+        max-width:100%;
+        padding-top:0;
+      }
+      .kicker{
+        max-width:210px;
+        line-height:1.35;
+        font-size:12px;
+        padding:9px 12px;
+        margin-bottom:18px;
+      }
+      h1{
+        font-size:clamp(48px,16vw,62px);
+        line-height:.88;
+        max-width:320px;
+        margin:12px 0 16px;
+        letter-spacing:-.065em;
+      }
+      .hero-copy{
+        max-width:300px;
+        font-size:15.5px;
+        line-height:1.48;
+        margin-bottom:20px;
+      }
+      .hero-actions{
+        display:grid;
+        grid-template-columns:1fr;
+        gap:10px;
+        max-width:280px;
+        margin-bottom:0;
+      }
+      .hero-actions .btn{
+        width:100%;
+        min-height:54px;
+        padding:14px 18px;
+        font-size:13.5px;
+      }
+      .trust-row{
+        position:relative;
+        left:auto;
+        right:auto;
+        bottom:auto;
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:9px;
+        max-width:300px;
+        margin-top:14px;
+      }
+      .pill{
+        justify-content:flex-start;
+        padding:10px 11px;
+        font-size:12px;
+        white-space:normal;
+        line-height:1.2;
+        border-radius:14px;
+      }
+      .scroll-hint{
+        display:none;
+      }
+      .brand span:last-child{
+        font-size:15px;
+      }
+      .brand-mark{
+        width:32px;
+        height:32px;
+      }
+    }
+
+    @media(max-width:380px){
+      h1{
+        font-size:46px;
+        max-width:270px;
+      }
+      .hero-copy{
+        max-width:270px;
+        font-size:14.5px;
+      }
+      .hero-actions,
+      .trust-row{
+        max-width:270px;
+      }
+      .pill{
+        font-size:11.5px;
+      }
+    }
+
+  
+    /* Final mobile hero cleanup */
+    @media(max-width:560px){
+      .hero{
+        min-height:100svh;
+        padding:88px 22px 36px;
+        align-items:flex-start;
+      }
+
+      .hero-bg{
+        object-position:66% center;
+        transform:scale(1.02);
+      }
+
+      .hero::before{
+        background:
+          linear-gradient(180deg,rgba(3,8,11,.68) 0%,rgba(3,8,11,.46) 34%,rgba(3,8,11,.78) 70%,rgba(5,9,13,1) 100%),
+          linear-gradient(90deg,rgba(3,8,11,.82) 0%,rgba(3,8,11,.45) 52%,rgba(3,8,11,.18) 100%);
+      }
+
+      .hero-content{
+        max-width:285px;
+        padding-top:0;
+      }
+
+      .kicker{
+        max-width:215px;
+        font-size:11px;
+        line-height:1.35;
+        padding:8px 11px;
+        margin:0 0 22px;
+      }
+
+      h1{
+        font-size:48px;
+        line-height:.88;
+        max-width:275px;
+        margin:0 0 16px;
+        letter-spacing:-.065em;
+      }
+
+      .hero-copy{
+        max-width:270px;
+        font-size:14.5px;
+        line-height:1.45;
+        margin:0 0 18px;
+      }
+
+      .hero-actions{
+        max-width:255px;
+        display:grid;
+        grid-template-columns:1fr;
+        gap:10px;
+        margin:0;
+      }
+
+      .hero-actions .btn{
+        min-height:50px;
+        width:100%;
+        font-size:12.5px;
+        padding:13px 16px;
+        border-radius:13px;
+      }
+
+      .trust-row{
+        position:relative !important;
+        left:auto !important;
+        right:auto !important;
+        bottom:auto !important;
+        max-width:270px;
+        margin-top:14px;
+        display:flex !important;
+        flex-wrap:wrap;
+        gap:7px;
+      }
+
+      .pill{
+        flex:0 0 auto;
+        width:auto;
+        padding:7px 9px;
+        border-radius:999px;
+        font-size:10.5px;
+        line-height:1;
+        white-space:nowrap;
+        justify-content:flex-start;
+        background:rgba(8,18,26,.55);
+      }
+
+      .dot{
+        width:6px;
+        height:6px;
+      }
+
+      .scroll-hint{
+        display:none;
+      }
+
+      .brand span:last-child{
+        font-size:14px;
+      }
+
+      .brand-mark{
+        width:31px;
+        height:31px;
+      }
+    }
+
+    @media(max-width:390px){
+      .hero-content{
+        max-width:260px;
+      }
+
+      h1{
+        font-size:44px;
+        max-width:245px;
+      }
+
+      .hero-copy{
+        max-width:245px;
+        font-size:14px;
+      }
+
+      .hero-actions,
+      .trust-row{
+        max-width:245px;
+      }
+
+      .pill{
+        font-size:10px;
+        padding:7px 8px;
+      }
+    }
+
+  
+    /* Final hero color + mobile crop fix */
+    .hero::before{
+      background:
+        linear-gradient(90deg,rgba(3,8,11,.86) 0%,rgba(3,8,11,.66) 34%,rgba(3,8,11,.12) 60%,rgba(3,8,11,.14) 100%),
+        linear-gradient(to top,rgba(5,9,13,.96) 0%,rgba(5,9,13,.22) 28%,transparent 68%) !important;
+    }
+
+    .hero-bg{
+      filter:saturate(1.03) contrast(1.02) !important;
+    }
+
+    @media(max-width:560px){
+      .hero{
+        min-height:100svh;
+        padding:88px 22px 36px;
+      }
+
+      .hero-bg{
+        object-position:56% center !important;
+        transform:scale(1.01) !important;
+      }
+
+      .hero::before{
+        background:
+          linear-gradient(180deg,rgba(3,8,11,.58) 0%,rgba(3,8,11,.36) 34%,rgba(3,8,11,.76) 72%,rgba(5,9,13,.98) 100%),
+          linear-gradient(90deg,rgba(3,8,11,.82) 0%,rgba(3,8,11,.46) 49%,rgba(3,8,11,.12) 100%) !important;
+      }
+
+      .hero-content{
+        max-width:275px;
+      }
+
+      h1{
+        font-size:46px;
+        max-width:255px;
+      }
+
+      .hero-copy{
+        max-width:255px;
+      }
+
+      .hero-actions,
+      .trust-row{
+        max-width:255px;
+      }
+    }
+
+    @media(max-width:390px){
+      .hero-bg{
+        object-position:54% center !important;
+      }
+
+      h1{
+        font-size:43px;
+        max-width:235px;
+      }
+
+      .hero-content,
+      .hero-copy,
+      .hero-actions,
+      .trust-row{
+        max-width:240px;
+      }
+    }
+
+  
+    /* Cleaner mobile hero: less crowded, stronger headline */
+    @media(max-width:560px){
+      .hero{
+        min-height:100svh !important;
+        padding:88px 22px 38px !important;
+        align-items:flex-start !important;
+      }
+
+      .hero-bg{
+        object-position:56% center !important;
+        transform:scale(1.01) !important;
+      }
+
+      .hero-content{
+        max-width:320px !important;
+      }
+
+      .kicker{
+        max-width:230px !important;
+        font-size:10.5px !important;
+        line-height:1.35 !important;
+        padding:8px 11px !important;
+        margin:0 0 22px !important;
+      }
+
+      h1{
+        font-size:40px !important;
+        line-height:.92 !important;
+        max-width:315px !important;
+        margin:0 0 16px !important;
+        letter-spacing:-.055em !important;
+      }
+
+      .hero-copy{
+        max-width:292px !important;
+        font-size:14.5px !important;
+        line-height:1.42 !important;
+        margin:0 0 18px !important;
+      }
+
+      .hero-actions{
+        display:grid !important;
+        grid-template-columns:1fr !important;
+        gap:10px !important;
+        max-width:230px !important;
+        margin:0 !important;
+      }
+
+      .hero-actions .btn{
+        width:100% !important;
+        min-height:50px !important;
+        font-size:12.5px !important;
+        padding:13px 16px !important;
+        border-radius:13px !important;
+      }
+
+      .trust-row{
+        display:none !important;
+      }
+
+      .scroll-hint{
+        display:none !important;
+      }
+    }
+
+    @media(max-width:390px){
+      .hero-content{
+        max-width:300px !important;
+      }
+
+      h1{
+        font-size:38px !important;
+        max-width:295px !important;
+      }
+
+      .hero-copy{
+        max-width:275px !important;
+        font-size:14px !important;
+      }
+
+      .hero-actions{
+        max-width:220px !important;
+      }
+    }
+
+  
+    .mockups{
+      max-width:1180px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:22px;
+    }
+    .mockup-card{
+      overflow:hidden;
+      border-radius:28px;
+      background:rgba(12,22,34,.74);
+      border:1px solid rgba(255,255,255,.13);
+      box-shadow:var(--shadow);
+    }
+    .mockup-card img{
+      display:block;
+      width:100%;
+      aspect-ratio:16/10;
+      object-fit:cover;
+      border-bottom:1px solid rgba(255,255,255,.12);
+    }
+    .mockup-card div{
+      padding:22px 24px 26px;
+    }
+    .mockup-card h3{
+      margin:0 0 8px;
+      font-size:24px;
+      color:var(--mint);
+    }
+    .mockup-card p{
+      margin:0;
+      color:var(--muted);
+    }
+
+    @media(max-width:920px){
+      .mockups{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media(max-width:560px){
+      .trust-row{
+        display:grid !important;
+        grid-template-columns:1fr 1fr !important;
+        gap:8px !important;
+        position:absolute !important;
+        left:22px !important;
+        right:22px !important;
+        bottom:28px !important;
+        max-width:none !important;
+        margin:0 !important;
+      }
+
+      .pill{
+        justify-content:center !important;
+        text-align:center !important;
+        padding:9px 8px !important;
+        font-size:10.5px !important;
+        border-radius:999px !important;
+        white-space:nowrap !important;
+      }
+
+      .hero{
+        padding-bottom:148px !important;
+      }
+
+      .hero-actions{
+        margin-bottom:0 !important;
+      }
+    }
+
+  
+    /* Reference-inspired hero redesign */
+    body{
+      background:
+        radial-gradient(circle at 72% 10%, rgba(34,230,182,.12), transparent 32%),
+        radial-gradient(circle at 18% 25%, rgba(255,79,199,.10), transparent 28%),
+        #050b12 !important;
+    }
+
+    .nav{
+      background:rgba(5,10,16,.68) !important;
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+
+    .nav-cta{
+      background:linear-gradient(135deg,#ffe071,#f0a800) !important;
+      color:#111 !important;
+      box-shadow:0 14px 34px rgba(247,189,44,.22);
+    }
+
+    .hero{
+      min-height:88vh !important;
+      display:grid !important;
+      grid-template-columns:.84fr .16fr;
+      align-items:center !important;
+      padding:118px clamp(24px,7vw,130px) 54px !important;
+      overflow:hidden;
+      background:#06101a;
+    }
+
+    .hero::before{
+      background:
+        linear-gradient(90deg,rgba(3,8,13,.94) 0%,rgba(3,8,13,.82) 25%,rgba(3,8,13,.45) 46%,rgba(3,8,13,.18) 70%,rgba(3,8,13,.75) 100%),
+        linear-gradient(to top,rgba(5,9,13,.98) 0%,rgba(5,9,13,.46) 22%,rgba(5,9,13,.16) 55%,rgba(5,9,13,.35) 100%) !important;
+    }
+
+    .hero-bg{
+      object-position:center center !important;
+      filter:saturate(1.15) contrast(1.04) brightness(.82) !important;
+    }
+
+    .hero-content{
+      max-width:510px !important;
+      z-index:4;
+      align-self:center;
+    }
+
+    .kicker{
+      background:rgba(34,230,182,.08) !important;
+      color:var(--mint) !important;
+      border-color:rgba(34,230,182,.34) !important;
+      margin-bottom:26px;
+    }
+
+    .hero h1{
+      font-size:clamp(44px,4.4vw,72px) !important;
+      line-height:.92 !important;
+      max-width:560px !important;
+      letter-spacing:-.055em !important;
+      margin:0 0 22px !important;
+    }
+
+    .hero-copy{
+      max-width:465px !important;
+      font-size:17px !important;
+      line-height:1.62 !important;
+      color:#e8edf2 !important;
+      margin-bottom:28px !important;
+    }
+
+    .hero-actions{
+      display:flex !important;
+      gap:14px !important;
+      max-width:none !important;
+      margin-bottom:24px !important;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg,var(--purple),var(--pink)) !important;
+      color:white !important;
+      box-shadow:0 14px 38px rgba(255,79,199,.22) !important;
+    }
+
+    .btn-ghost{
+      background:rgba(255,255,255,.075) !important;
+      border:1px solid rgba(255,255,255,.18) !important;
+    }
+
+    .trust-row{
+      position:relative !important;
+      left:auto !important;
+      right:auto !important;
+      bottom:auto !important;
+      max-width:none !important;
+      display:flex !important;
+      flex-wrap:wrap !important;
+      gap:10px !important;
+      margin:0 !important;
+      z-index:4;
+    }
+
+    .pill{
+      width:auto !important;
+      padding:9px 13px !important;
+      font-size:13px !important;
+      white-space:nowrap !important;
+      border-radius:999px !important;
+      background:rgba(8,18,26,.60) !important;
+    }
+
+    .hero-phone-wrap{
+      position:absolute;
+      right:clamp(24px,6vw,125px);
+      top:8%;
+      width:min(44vw,560px);
+      z-index:3;
+      pointer-events:none;
+    }
+
+    .hero-phone-wrap img{
+      width:100%;
+      display:block;
+      filter:drop-shadow(0 30px 70px rgba(0,0,0,.55));
+    }
+
+    .gameplay-strip{
+      max-width:1220px;
+      margin:-16px auto 0;
+      padding:42px clamp(20px,4vw,42px);
+      border:1px solid rgba(255,255,255,.13);
+      border-radius:28px;
+      background:rgba(6,13,22,.72);
+      box-shadow:0 30px 80px rgba(0,0,0,.35);
+      position:relative;
+      z-index:10;
+    }
+
+    .gameplay-head{
+      display:grid;
+      grid-template-columns:1fr 1.25fr auto;
+      gap:28px;
+      align-items:center;
+      margin-bottom:28px;
+    }
+
+    .gameplay-head h2{
+      font-size:32px !important;
+      line-height:1.05;
+      margin:0;
+    }
+
+    .gameplay-head p{
+      margin:0;
+      color:var(--muted);
+      max-width:460px;
+    }
+
+    .gameplay-cards{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+    }
+
+    .game-card{
+      min-height:150px;
+      padding:22px;
+      border:1px solid rgba(255,255,255,.11);
+      border-radius:18px;
+      background:rgba(12,22,34,.62);
+    }
+
+    .game-card span{
+      color:var(--mint);
+      font-size:24px;
+      display:block;
+      margin-bottom:12px;
+    }
+
+    .game-card h3{
+      margin:0 0 8px;
+      color:#fff;
+      font-size:18px;
+    }
+
+    .game-card p{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    /* Hide older mockup cards if accidentally present */
+    .mockups{display:none !important;}
+
+    @media(max-width:1020px){
+      .hero-phone-wrap{
+        width:43vw;
+        right:10px;
+        top:14%;
+        opacity:.85;
+      }
+      .gameplay-head,
+      .gameplay-cards{
+        grid-template-columns:1fr 1fr;
+      }
+    }
+
+    @media(max-width:720px){
+      .hero{
+        display:flex !important;
+        min-height:100svh !important;
+        padding:86px 22px 34px !important;
+        align-items:flex-start !important;
+      }
+
+      .hero::before{
+        background:
+          linear-gradient(180deg,rgba(3,8,13,.72) 0%,rgba(3,8,13,.52) 32%,rgba(3,8,13,.78) 70%,rgba(5,9,13,.98) 100%),
+          linear-gradient(90deg,rgba(3,8,13,.88) 0%,rgba(3,8,13,.50) 52%,rgba(3,8,13,.20) 100%) !important;
+      }
+
+      .hero-bg{
+        object-position:55% center !important;
+        filter:saturate(1.08) contrast(1.02) brightness(.76) !important;
+      }
+
+      .hero-content{
+        max-width:310px !important;
+      }
+
+      .hero h1{
+        font-size:42px !important;
+        line-height:.94 !important;
+        max-width:300px !important;
+      }
+
+      .hero-copy{
+        max-width:285px !important;
+        font-size:14.5px !important;
+        line-height:1.45 !important;
+        margin-bottom:18px !important;
+      }
+
+      .hero-actions{
+        display:grid !important;
+        grid-template-columns:1fr !important;
+        max-width:245px !important;
+        gap:10px !important;
+      }
+
+      .hero-actions .btn{
+        min-height:50px;
+        font-size:12px;
+        padding:12px 16px;
+      }
+
+      .trust-row{
+        display:grid !important;
+        grid-template-columns:1fr 1fr !important;
+        gap:8px !important;
+        max-width:285px !important;
+        margin-top:14px !important;
+      }
+
+      .pill{
+        justify-content:center !important;
+        font-size:10.5px !important;
+        padding:8px 7px !important;
+      }
+
+      .hero-phone-wrap{
+        display:none;
+      }
+
+      .gameplay-strip{
+        margin:0 20px;
+        padding:28px 18px;
+      }
+
+      .gameplay-head,
+      .gameplay-cards{
+        grid-template-columns:1fr;
+      }
+    }
+
+  
+    /* Move phone mockups out of hero and into gameplay */
+    .hero{
+      display:flex !important;
+      min-height:88vh !important;
+      padding:118px clamp(24px,7vw,130px) 74px !important;
+    }
+
+    .hero::before{
+      background:
+        linear-gradient(90deg,rgba(3,8,13,.94) 0%,rgba(3,8,13,.76) 28%,rgba(3,8,13,.28) 54%,rgba(3,8,13,.18) 100%),
+        linear-gradient(to top,rgba(5,9,13,.98) 0%,rgba(5,9,13,.34) 28%,transparent 68%) !important;
+    }
+
+    .hero-bg{
+      object-position:center center !important;
+      filter:saturate(1.08) contrast(1.03) brightness(.82) !important;
+    }
+
+    .hero-content{
+      max-width:560px !important;
+    }
+
+    .hero-phone-wrap{
+      display:none !important;
+    }
+
+    .gameplay-strip{
+      margin:0 auto 0 !important;
+      max-width:1220px !important;
+    }
+
+    .gameplay-showcase{
+      display:grid;
+      grid-template-columns:1fr .92fr;
+      gap:28px;
+      align-items:center;
+    }
+
+    .gameplay-cards{
+      grid-template-columns:repeat(2,1fr) !important;
+    }
+
+    .phone-showcase{
+      min-height:360px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:26px;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(34,230,182,.18), transparent 45%),
+        radial-gradient(circle at 20% 20%, rgba(255,79,199,.10), transparent 32%),
+        rgba(5,12,18,.66);
+      border:1px solid rgba(255,255,255,.12);
+      overflow:hidden;
+    }
+
+    .phone-showcase img{
+      width:118%;
+      max-width:none;
+      transform:translateY(18px);
+      filter:drop-shadow(0 24px 65px rgba(0,0,0,.5));
+    }
+
+    @media(max-width:920px){
+      .gameplay-showcase{
+        grid-template-columns:1fr;
+      }
+      .phone-showcase img{
+        width:min(110%,780px);
+      }
+    }
+
+    @media(max-width:720px){
+      .hero{
+        min-height:100svh !important;
+        padding:86px 22px 150px !important;
+      }
+      .hero-bg{
+        object-position:55% center !important;
+      }
+      .gameplay-strip{
+        margin:0 20px !important;
+      }
+      .gameplay-cards{
+        grid-template-columns:1fr !important;
+      }
+      .phone-showcase{
+        min-height:300px;
+      }
+      .phone-showcase img{
+        width:145%;
+        transform:translateY(12px);
+      }
+    }
+
+  
+    /* Final version polish */
+    .hero h1 .accent-purple{
+      background:linear-gradient(135deg,var(--purple),var(--pink));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      text-shadow:none;
+    }
+
+    .hero h1{
+      text-transform:uppercase;
+      font-weight:1000;
+    }
+
+    .hero-content{
+      max-width:560px !important;
+    }
+
+    .gameplay-strip{
+      margin:0 auto !important;
+      max-width:1220px !important;
+      padding:42px clamp(20px,4vw,42px) !important;
+    }
+
+    .gameplay-cards{
+      display:grid !important;
+      grid-template-columns:repeat(4,1fr) !important;
+      gap:18px !important;
+    }
+
+    .mockup-banner{
+      margin-top:24px;
+      overflow:hidden;
+      border-radius:26px;
+      border:1px solid rgba(255,255,255,.13);
+      background:
+        radial-gradient(circle at 50% 30%, rgba(34,230,182,.14), transparent 42%),
+        rgba(5,12,18,.74);
+      box-shadow:0 30px 80px rgba(0,0,0,.38);
+    }
+
+    .mockup-banner img{
+      display:block;
+      width:100%;
+      aspect-ratio:16/9;
+      object-fit:cover;
+    }
+
+    .phone-showcase,
+    .hero-phone-wrap,
+    .mockups{
+      display:none !important;
+    }
+
+    @media(max-width:920px){
+      .gameplay-cards{
+        grid-template-columns:repeat(2,1fr) !important;
+      }
+    }
+
+    @media(max-width:720px){
+      .hero h1{
+        font-size:42px !important;
+        line-height:.94 !important;
+        max-width:310px !important;
+      }
+
+      .gameplay-cards{
+        grid-template-columns:1fr !important;
+      }
+
+      .mockup-banner img{
+        aspect-ratio:4/3;
+        object-position:center;
+      }
+    }
+
+    @media(max-width:390px){
+      .hero h1{
+        font-size:38px !important;
+        max-width:280px !important;
+      }
+    }
+
+  
+    /* Final requested hero fixes */
+    .hero{
+      display:flex !important;
+      align-items:center !important;
+      min-height:88vh !important;
+      padding:118px clamp(28px,8vw,150px) 76px !important;
+      background:#050b12 !important;
+    }
+
+    .hero::before{
+      background:
+        linear-gradient(90deg,
+          rgba(3,8,13,.94) 0%,
+          rgba(3,8,13,.82) 24%,
+          rgba(3,8,13,.44) 43%,
+          rgba(3,8,13,.12) 62%,
+          rgba(3,8,13,.18) 100%),
+        linear-gradient(to top,
+          rgba(5,9,13,.98) 0%,
+          rgba(5,9,13,.30) 26%,
+          rgba(5,9,13,.08) 58%,
+          rgba(5,9,13,.18) 100%) !important;
+    }
+
+    .hero-bg{
+      object-position:center center !important;
+      filter:saturate(1.22) contrast(1.06) brightness(.86) hue-rotate(-8deg) !important;
+    }
+
+    .hero-content{
+      max-width:520px !important;
+      margin-left:0 !important;
+      z-index:5 !important;
+    }
+
+    .hero h1{
+      font-size:clamp(52px,5.4vw,88px) !important;
+      line-height:.92 !important;
+      letter-spacing:-.055em !important;
+      max-width:560px !important;
+      margin:0 0 20px !important;
+      text-transform:uppercase !important;
+      font-weight:1000 !important;
+    }
+
+    .hero h1 .accent-purple{
+      background:linear-gradient(135deg,var(--purple),var(--pink)) !important;
+      -webkit-background-clip:text !important;
+      background-clip:text !important;
+      color:transparent !important;
+      text-shadow:none !important;
+    }
+
+    .hero-copy{
+      max-width:455px !important;
+      font-size:17px !important;
+      line-height:1.58 !important;
+      margin-bottom:28px !important;
+      color:#f1f5f7 !important;
+    }
+
+    .hero-actions{
+      display:flex !important;
+      flex-wrap:wrap !important;
+      gap:14px !important;
+      margin-bottom:22px !important;
+      max-width:none !important;
+    }
+
+    .trust-row{
+      position:relative !important;
+      left:auto !important;
+      right:auto !important;
+      bottom:auto !important;
+      display:flex !important;
+      flex-wrap:nowrap !important;
+      align-items:center !important;
+      gap:10px !important;
+      max-width:none !important;
+      margin:0 !important;
+      z-index:6 !important;
+    }
+
+    .pill{
+      width:auto !important;
+      flex:0 0 auto !important;
+      white-space:nowrap !important;
+      justify-content:center !important;
+      padding:9px 13px !important;
+      font-size:13px !important;
+      border-radius:999px !important;
+      background:rgba(8,18,26,.62) !important;
+    }
+
+    .scroll-hint{
+      display:none !important;
+    }
+
+    /* Keep gameplay mockup below cards, not in hero */
+    .hero-phone-wrap,
+    .phone-showcase{
+      display:none !important;
+    }
+
+    @media(max-width:900px){
+      .trust-row{
+        flex-wrap:wrap !important;
+        max-width:520px !important;
+      }
+    }
+
+    @media(max-width:720px){
+      .hero{
+        min-height:100svh !important;
+        padding:86px 22px 140px !important;
+        align-items:flex-start !important;
+      }
+
+      .hero::before{
+        background:
+          linear-gradient(180deg,rgba(3,8,13,.62) 0%,rgba(3,8,13,.44) 30%,rgba(3,8,13,.76) 72%,rgba(5,9,13,.98) 100%),
+          linear-gradient(90deg,rgba(3,8,13,.88) 0%,rgba(3,8,13,.48) 52%,rgba(3,8,13,.14) 100%) !important;
+      }
+
+      .hero-bg{
+        object-position:55% center !important;
+        filter:saturate(1.12) contrast(1.03) brightness(.78) hue-rotate(-8deg) !important;
+      }
+
+      .hero-content{
+        max-width:310px !important;
+      }
+
+      .hero h1{
+        font-size:42px !important;
+        line-height:.94 !important;
+        max-width:310px !important;
+      }
+
+      .hero-copy{
+        max-width:285px !important;
+        font-size:14.5px !important;
+        line-height:1.45 !important;
+        margin-bottom:18px !important;
+      }
+
+      .hero-actions{
+        display:grid !important;
+        grid-template-columns:1fr !important;
+        max-width:255px !important;
+        gap:10px !important;
+      }
+
+      .hero-actions .btn{
+        min-height:50px !important;
+        font-size:12px !important;
+        padding:12px 16px !important;
+      }
+
+      .trust-row{
+        position:absolute !important;
+        left:22px !important;
+        right:22px !important;
+        bottom:30px !important;
+        display:grid !important;
+        grid-template-columns:1fr 1fr !important;
+        gap:8px !important;
+        max-width:none !important;
+      }
+
+      .pill{
+        font-size:10.5px !important;
+        padding:8px 7px !important;
+      }
+    }
+
+    @media(max-width:390px){
+      .hero h1{
+        font-size:38px !important;
+        max-width:280px !important;
+      }
+    }
+
+  
+    /* Final mobile badge + navbar polish */
+    @media(max-width:720px){
+      .hero{
+        min-height:100svh !important;
+        padding:86px 22px 42px !important;
+        align-items:flex-start !important;
+      }
+
+      .hero-actions{
+        display:grid !important;
+        grid-template-columns:1fr !important;
+        gap:10px !important;
+        max-width:270px !important;
+        margin-bottom:14px !important;
+      }
+
+      .hero-actions .btn{
+        width:100% !important;
+        min-height:52px !important;
+        font-size:12.5px !important;
+        padding:13px 16px !important;
+      }
+
+      .trust-row{
+        position:relative !important;
+        left:auto !important;
+        right:auto !important;
+        bottom:auto !important;
+        display:grid !important;
+        grid-template-columns:1fr !important;
+        gap:9px !important;
+        max-width:270px !important;
+        margin:0 !important;
+        z-index:6 !important;
+      }
+
+      .pill{
+        width:100% !important;
+        justify-content:flex-start !important;
+        text-align:left !important;
+        font-size:13px !important;
+        line-height:1.1 !important;
+        padding:11px 13px !important;
+        border-radius:14px !important;
+        white-space:nowrap !important;
+      }
+
+      .dot{
+        width:7px !important;
+        height:7px !important;
+        flex:0 0 auto !important;
+      }
+    }
+
+    @media(max-width:390px){
+      .hero-actions,
+      .trust-row{
+        max-width:255px !important;
+      }
+
+      .pill{
+        font-size:12.5px !important;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a href="#" class="brand">
+      <span class="brand-mark">♛</span>
+      <span>Legendary Club Owner</span>
+    </a>
+    <div class="nav-links">
+      <a href="#how-it-works">How It Works</a>
+      <a href="#inside-game">Gameplay</a>
+      <a href="#why">Why Different</a>
+      <a href="#quiz">Manager Quiz</a>
+      <a href="#rewards">Rewards</a>
+    </div>
+    <a href="#quiz" class="nav-cta">TAKE THE QUIZ</a>
+  </nav>
+
+  <header class="hero">
+    <img class="hero-bg" src="hero.png" alt="A football club president holding a trophy in a packed stadium." />
+    <div class="hero-content">
+      <div class="kicker">International launch — coming soon</div>
+      <h1><span>Your club.</span><br><span class="accent-purple">Your rules.</span><br><span class="accent-mint">Real money.</span></h1>
+      <p class="hero-copy">Build your football empire, outsmart real managers, and compete in a skill-based football management game where the smartest president wins.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#quiz">WHAT KIND OF MANAGER ARE YOU?</a>
+        <a class="btn btn-ghost" href="#how-it-works">How it works ↓</a>
+      </div>
+      <div class="trust-row">
+        <span class="pill"><span class="dot"></span>Free to play</span>
+        <span class="pill"><span class="dot"></span>No pay-to-win</span>
+        <span class="pill"><span class="dot"></span>Real match data</span>
+        <span class="pill"><span class="dot"></span>Season rewards</span>
+      </div>
+    </div>
+  </header>
+
+
+  <section id="inside-game" class="gameplay-strip">
+    <div class="gameplay-head">
+      <div>
+        <div class="section-label">Gameplay</div>
+        <h2>Every decision shapes your legacy.</h2>
+      </div>
+      <p>From transfers to tactics, every choice impacts your club’s rise to the top.</p>
+      <a class="btn btn-ghost" href="#how-it-works">See how it works →</a>
+    </div>
+
+    <div class="gameplay-cards">
+      <div class="game-card">
+        <span>⚙️</span>
+        <h3>Build Your Club</h3>
+        <p>Upgrade facilities, expand your stadium, and grow your empire.</p>
+      </div>
+      <div class="game-card">
+        <span>👥</span>
+        <h3>Manage Real Players</h3>
+        <p>Sign top talent, develop your squad, and make them legends.</p>
+      </div>
+      <div class="game-card">
+        <span>📋</span>
+        <h3>Master Tactics</h3>
+        <p>Set your formation, tactics, and outsmart your opponents.</p>
+      </div>
+      <div class="game-card">
+        <span>🏆</span>
+        <h3>Compete & Win</h3>
+        <p>Climb leagues, win trophies, and become a football legend.</p>
+      </div>
+    </div>
+
+    <div class="mockup-banner">
+      <img src="gameplay_mockups.png" alt="Three phone gameplay mockups showing club building, tactics, and transfers." />
+    </div>
+  </section>
+
+  <section id="how-it-works">
+    <div class="section-head">
+      <div class="section-label">How It Works</div>
+      <h2>Four decisions to the top of the table</h2>
+      <p>Legendary Club Owner turns football opinions into actual management choices — from infrastructure to tactics.</p>
+    </div>
+    <div class="steps">
+      <div class="step-card" data-num="01">
+        <div class="step-icon">🏗️</div>
+        <h3>Build your club</h3>
+        <p>Upgrade your stadium, facilities, scouting network, and sponsorships.</p>
+      </div>
+      <div class="step-card" data-num="02">
+        <div class="step-icon">🃏</div>
+        <h3>Collect players</h3>
+        <p>Scout and collect player cards to assemble a squad that fits your plan.</p>
+      </div>
+      <div class="step-card" data-num="03">
+        <div class="step-icon">📋</div>
+        <h3>Set tactics</h3>
+        <p>Pick your formation, lineup, and tactical approach before the engine runs.</p>
+      </div>
+      <div class="step-card" data-num="04">
+        <div class="step-icon">🏅</div>
+        <h3>Win the season</h3>
+        <p>Compete in weekly leagues against real players and climb the leaderboard.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section-dark" id="why">
+    <div class="section-head" style="text-align:left;margin-left:auto;margin-right:auto">
+      <div class="section-label">What makes it different</div>
+      <h2>Built for the real football fan</h2>
+    </div>
+    <div class="feature-grid">
+      <div class="feature">
+        <div class="feature-tag">🧠 Skill-based</div>
+        <h3>No luck. Ever.</h3>
+        <p>Every result comes from your decisions: transfers, tactics, training, and squad building. No random draws deciding the winner.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-tag">⚖️ Fair play</div>
+        <h3>No pay-to-win</h3>
+        <p>Purchases are limited to ad-skipping and cosmetic enhancements. The biggest spender should not beat the best manager.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-tag">📊 Real data</div>
+        <h3>90-minute simulations</h3>
+        <p>The match engine runs full 90-minute games using real football performance data.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-tag">💰 Rewards</div>
+        <h3>Leaderboard prizes</h3>
+        <p>Verified players earn real cash rewards based on seasonal ranking. Everyone on the leaderboard gets something.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><strong>1M+</strong><span>Players in Turkey</span></div>
+    <div class="stat"><strong>90</strong><span>Minute match engine</span></div>
+    <div class="stat"><strong>0%</strong><span>Pay-to-win advantage</span></div>
+    <div class="stat"><strong>100%</strong><span>Skill-based results</span></div>
+  </div>
+
+  <section id="quiz">
+    <div class="section-head">
+      <div class="section-label">Manager DNA test</div>
+      <h2>What kind of manager are you?</h2>
+      <p>Answer four quick football decisions and reveal your management style.</p>
+    </div>
+
+    <div class="quiz-wrap">
+      <div class="quiz-top"></div>
+      <div class="quiz-inner">
+        <div id="quizBox">
+          <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+          <div class="q-meta" id="qMeta">Question 1 of 4</div>
+          <div class="question" id="questionText"></div>
+          <div class="answers" id="answers"></div>
+        </div>
+
+        <div class="result" id="resultBox">
+          <img class="result-img" id="resultImg" alt="Manager type visual" />
+          <div>
+            <div class="section-label">Your manager type</div>
+            <h3 id="resultTitle"></h3>
+            <p id="resultText"></p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
+              <a class="btn btn-primary" href="#rewards">JOIN THE WAITLIST</a>
+              <button class="btn btn-ghost" onclick="restartQuiz()">Take it again</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-dark" id="rewards">
+    <div class="leaderboard">
+      <div>
+        <div class="section-label">Real rewards</div>
+        <h2>Win the season. Get paid.</h2>
+        <p style="color:var(--muted);font-size:18px;max-width:560px">
+          At the end of every season, top managers earn real cash prizes based on leaderboard performance. No random prize draws. No pay-to-win shortcuts.
+        </p>
+        <a class="btn btn-primary" href="#quiz" style="margin-top:24px">START WITH THE QUIZ</a>
+      </div>
+      <div class="table-card">
+        <div class="table-head"><span>Season 12 — Week 8</span><span>Reward pool: €2,400</span></div>
+        <div class="row"><span class="rank">1</span><strong>MasterKlopp_88</strong><span class="points">2,841 pts</span><span class="gain">+€320</span></div>
+        <div class="row"><span class="rank">2</span><strong>FootballChess</strong><span class="points">2,790 pts</span><span class="gain">+€200</span></div>
+        <div class="row"><span class="rank">3</span><strong>NorthLondonIQ</strong><span class="points">2,744 pts</span><span class="gain">+€130</span></div>
+        <div class="row"><span class="rank">4</span><strong>SoccerBoss</strong><span class="points">2,698 pts</span><span class="gain">+€80</span></div>
+        <div class="row you"><span class="rank">5</span><strong>You</strong><span class="points">— pts</span><span class="gain">Coming</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="section-label">International launch</div>
+    <h2>Ready to prove you know football?</h2>
+    <p>Build your club, manage the season, and compete against real players when Legendary Club Owner launches internationally.</p>
+    <a class="btn btn-primary" href="#quiz">DISCOVER YOUR MANAGER STYLE →</a>
+  </section>
+
+  <footer>
+    <span>© 2026 No Surrender Studio · Landing page concept</span>
+    <span>Designed for Alex, 24, London</span>
+  </footer>
+
+  <script>
+    const questions = [
+      {
+        q: "Your star striker is injured for 3 weeks. What do you do first?",
+        a: [
+          { text: "Instantly scout the transfer market for a replacement", type: "scout" },
+          { text: "Rearrange my tactics to cover without him", type: "tactician" },
+          { text: "Invest in medical facilities to speed up recovery time", type: "builder" },
+          { text: "Trust the squad and keep pushing for leaderboard points", type: "competitor" }
+        ]
+      },
+      {
+        q: "You have one major budget decision before the season starts.",
+        a: [
+          { text: "Upgrade the stadium and training complex", type: "builder" },
+          { text: "Sign an underrated young player with high potential", type: "scout" },
+          { text: "Bring in a player who perfectly fits my formation", type: "tactician" },
+          { text: "Spend only where it gives the fastest ranking advantage", type: "competitor" }
+        ]
+      },
+      {
+        q: "Your next opponent has a stronger squad on paper.",
+        a: [
+          { text: "Study their weak side and change my formation", type: "tactician" },
+          { text: "Use a hidden gem they won’t expect", type: "scout" },
+          { text: "Focus on long-term growth instead of one match", type: "builder" },
+          { text: "Take the risk if it can move me up the leaderboard", type: "competitor" }
+        ]
+      },
+      {
+        q: "What would make you come back every week?",
+        a: [
+          { text: "Finding undervalued players before everyone else", type: "scout" },
+          { text: "Seeing tactical decisions translate into results", type: "tactician" },
+          { text: "Watching my club grow season by season", type: "builder" },
+          { text: "Climbing the table and chasing real rewards", type: "competitor" }
+        ]
+      }
+    ];
+
+    const results = {
+      tactician: {
+        title: "The Tactician",
+        text: "You win before the match starts. Formations, matchups, and small adjustments are your edge — perfect for a skill-based football management game.",
+        img: "tactician.png"
+      },
+      scout: {
+        title: "The Scout",
+        text: "You see value before the market does. Your club grows by discovering talent others overlook and turning smart picks into season points.",
+        img: "scout.png"
+      },
+      builder: {
+        title: "The Builder",
+        text: "You think like a president. Facilities, infrastructure, and long-term growth are how you build a club that lasts beyond one season.",
+        img: "builder.png"
+      },
+      competitor: {
+        title: "The Competitor",
+        text: "You play for the table. Every decision is judged by results, ranking, and rewards — the season leaderboard is your motivation.",
+        img: "competitor.png"
+      }
+    };
+
+    let current = 0;
+    let scores = { tactician: 0, scout: 0, builder: 0, competitor: 0 };
+
+    const letters = ["A","B","C","D"];
+
+    function renderQuestion() {
+      document.getElementById("qMeta").textContent = `Question ${current + 1} of ${questions.length}`;
+      document.getElementById("progressBar").style.width = `${((current + 1) / questions.length) * 100}%`;
+      document.getElementById("questionText").textContent = questions[current].q;
+      const answers = document.getElementById("answers");
+      answers.innerHTML = "";
+      questions[current].a.forEach((answer, index) => {
+        const btn = document.createElement("button");
+        btn.className = "answer";
+        btn.innerHTML = `<span class="letter">${letters[index]}</span><span>${answer.text}</span>`;
+        btn.onclick = () => choose(answer.type);
+        answers.appendChild(btn);
+      });
+    }
+
+    function choose(type) {
+      scores[type]++;
+      current++;
+      if (current < questions.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      const winner = Object.keys(scores).reduce((a,b) => scores[a] >= scores[b] ? a : b);
+      document.getElementById("quizBox").style.display = "none";
+      document.getElementById("resultBox").classList.add("active");
+      document.getElementById("resultTitle").textContent = results[winner].title;
+      document.getElementById("resultText").textContent = results[winner].text;
+
+      const img = document.getElementById("resultImg");
+      img.src = results[winner].img;
+      img.onerror = () => {
+        img.removeAttribute("src");
+        img.style.display = "block";
+      };
+    }
+
+    function restartQuiz() {
+      current = 0;
+      scores = { tactician: 0, scout: 0, builder: 0, competitor: 0 };
+      document.getElementById("quizBox").style.display = "block";
+      document.getElementById("resultBox").classList.remove("active");
+      renderQuestion();
+    }
+
+    renderQuestion();
+  </script>
+</body>
+</html>
